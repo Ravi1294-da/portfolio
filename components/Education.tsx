@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import { GraduationCap, Award } from "lucide-react";
+import { DNABackground } from "./DNABackground";
 
 export const Education = () => {
   return (
     <section className="bg-[#121212] text-white py-24 px-8 md:px-24 relative z-20">
-      <div className="max-w-4xl mx-auto text-center">
+      <DNABackground color="160, 200, 255" />
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         <h3 className="text-4xl md:text-6xl font-bold tracking-tighter mb-16 border-b border-zinc-800 pb-8 text-center text-zinc-100">
             Education & Certifications
         </h3>

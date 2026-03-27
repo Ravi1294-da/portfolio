@@ -2,11 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone, ExternalLink, ArrowUpRight } from "lucide-react";
+import { DataStreamBackground } from "./DataStreamBackground";
 
 export const Contact = () => {
    return (
       <footer className="bg-black text-white py-24 px-8 md:px-24 border-t border-zinc-900 relative z-20">
-         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end">
+         <DataStreamBackground color="248, 113, 113" />
+         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end relative z-10">
             <div className="mb-12 md:mb-0 max-w-lg">
                <h3 className="text-5xl md:text-8xl font-black tracking-tighter mb-6">Let's Talk.</h3>
                <p className="text-xl text-zinc-400">

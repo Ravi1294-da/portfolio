@@ -18,7 +18,7 @@ export const ScrollyCanvas = () => {
     for (let i = 0; i < FRAME_COUNT; i++) {
         const img = new Image();
         const frameIndex = i.toString().padStart(3, '0');
-        img.src = `/sequence/frame_${frameIndex}_delay-0.066s.png`;
+        img.src = `/sequence/frame_${frameIndex}_delay-0.066s.webp`;
         img.onload = () => {
             if (isCancelled) return;
             loadedCount++;
