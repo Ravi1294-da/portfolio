@@ -1,9 +1,11 @@
 "use client";
+import { GeometricBackground } from "./GeometricBackground";
 
 export const About = () => {
   return (
     <section className="bg-[#121212] text-white py-24 px-8 md:px-24 relative z-20">
-      <div className="max-w-4xl mx-auto border border-zinc-800 bg-zinc-900/30 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl">
+      <GeometricBackground />
+      <div className="max-w-4xl mx-auto border border-zinc-800 bg-zinc-900/30 backdrop-blur-md rounded-3xl p-8 md:p-12 shadow-2xl relative z-10">
         <h3 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8 text-zinc-100">
             About Me
         </h3>
