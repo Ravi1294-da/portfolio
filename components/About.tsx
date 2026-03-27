@@ -12,7 +12,7 @@ export const About = () => {
         <p className="text-lg md:text-2xl text-zinc-400 leading-relaxed">
           5+ years turning raw data into decisions. I design end-to-end BI solutions, build dashboards that teams rely on every single day, and write automations that eliminate hours of manual work. 
           <br/><br/>
-          Currently at Arizona State University where my Tableau dashboards are used daily across departments and my Python automations run quietly in the background — saving time, reducing errors, and keeping leadership informed without anyone lifting a finger.
+          Currently at Arizona State University where my Tableau dashboards are used daily across departments and my Python automations run quietly in the background, saving time, reducing errors, and keeping leadership informed without anyone lifting a finger.
         </p>
       </div>
     </section>
