@@ -62,19 +62,18 @@ export const Projects = () => {
             <motion.div 
               key={project.id}
               whileHover={{ y: -10 }}
-              className="group relative flex flex-col justify-between border border-zinc-800 bg-zinc-900/40 backdrop-blur-xl rounded-3xl p-8 overflow-hidden cursor-default hover:border-zinc-500 transition-colors shadow-2xl h-full min-h-[480px]"
+              className="group relative flex flex-col justify-between border border-zinc-700 bg-zinc-900/40 backdrop-blur-xl rounded-3xl p-8 overflow-hidden cursor-default hover:border-zinc-400 transition-colors shadow-2xl h-full min-h-[480px]"
             >
                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out" />
                <div className="flex justify-between items-start z-10 relative mb-8">
-                 <p className="text-zinc-400 font-mono text-xs md:text-sm uppercase tracking-wider">{project.category}</p>
-
+                 <p className="text-zinc-300 font-mono text-xs md:text-sm uppercase tracking-wider font-semibold">{project.category}</p>
                </div>
                <div className="z-10 relative flex-1 flex flex-col justify-end">
-                  <h4 className="text-2xl md:text-3xl font-bold mb-4 tracking-tight drop-shadow-sm">{project.title}</h4>
-                  <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-6 flex-1">
+                  <h4 className="text-2xl md:text-3xl font-bold mb-4 tracking-tight drop-shadow-sm text-white">{project.title}</h4>
+                  <p className="text-zinc-300 text-sm md:text-base leading-relaxed mb-6 flex-1">
                       {project.description}
                   </p>
-                  <p className="text-zinc-500 font-mono text-sm border border-zinc-800 w-fit px-3 py-1 rounded-full bg-zinc-900/80">{project.year}</p>
+                  <p className="text-zinc-200 font-mono font-bold text-sm border border-zinc-600 w-fit px-3 py-1 rounded-full bg-zinc-800">{project.year}</p>
                </div>
             </motion.div>
           ))}

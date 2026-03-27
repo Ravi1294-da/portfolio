@@ -33,18 +33,18 @@ export const Experience = () => {
             Experience
         </h3>
         
-        <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-800 before:to-transparent">
+        <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-600 before:to-transparent">
           {experiences.map((exp, index) => (
             <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
               
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900 absolute left-0 md:left-1/2 -translate-x-1/2 z-10 text-white shrink-0 shadow-lg group-hover:bg-zinc-800 transition-colors">
-                <div className="w-3 h-3 bg-zinc-400 rounded-full group-hover:bg-white transition-colors" />
+              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-600 bg-zinc-800 absolute left-0 md:left-1/2 -translate-x-1/2 z-10 text-white shrink-0 shadow-lg group-hover:bg-zinc-700 transition-colors">
+                <div className="w-3 h-3 bg-white rounded-full group-hover:bg-blue-400 transition-colors" />
               </div>
               
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-6 border border-zinc-800 bg-zinc-900/40 backdrop-blur-md rounded-2xl shadow-xl group-hover:border-zinc-600 transition-colors">
-                 <h4 className="text-2xl font-bold mb-1">{exp.role}</h4>
-                 <p className="text-lg text-zinc-300 font-medium mb-3">{exp.company}</p>
-                 <span className="text-sm font-mono text-zinc-500 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800">{exp.date}</span>
+              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] p-6 border border-zinc-700 bg-zinc-900/40 backdrop-blur-md rounded-2xl shadow-xl group-hover:border-zinc-500 transition-colors">
+                 <h4 className="text-2xl font-bold mb-1 text-white">{exp.role}</h4>
+                 <p className="text-lg text-zinc-200 font-semibold mb-3">{exp.company}</p>
+                 <span className="text-sm font-mono text-zinc-300 font-bold bg-zinc-800 px-3 py-1 rounded-full border border-zinc-600">{exp.date}</span>
               </div>
             </div>
           ))}
