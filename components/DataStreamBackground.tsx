@@ -1,11 +1,14 @@
 "use client";
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 
 export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => { setIsMobile(window.innerWidth < 768); }, []);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    if (isMobile) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -47,14 +50,24 @@ export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: stri
         }
         col.y += col.speed;
         if (col.y > canvas.height + tailLength * fontSize && Math.random() > 0.98) {
-          col.y = -fontSize;
-          col.speed = Math.random() * 2 + 1.5;
+          col.y = -fontSize; col.speed = Math.random() * 2 + 1.5;
         }
       }
     };
     animationFrameId = requestAnimationFrame(draw);
     return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
-  }, [color]);
+  }, [color, isMobile]);
+
+  if (isMobile) {
+    return (
+      <div className="absolute inset-0 z-0 pointer-events-none" style={{
+        background: `radial-gradient(ellipse at 50% 50%, rgba(${color}, 0.15) 0%, transparent 70%)`,
+        animation: 'mobilePulse 4s ease-in-out infinite',
+      }}>
+        <style>{`@keyframes mobilePulse { 0%,100%{opacity:0.6} 50%{opacity:1} }`}</style>
+      </div>
+    );
+  }
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

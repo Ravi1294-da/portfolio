@@ -1,11 +1,14 @@
 "use client";
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 
 export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => { setIsMobile(window.innerWidth < 768); }, []);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    if (isMobile) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -45,12 +48,10 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
           if (noise > 0.2) {
             drawHex(x, y, r * 0.85);
             ctx.strokeStyle = `rgba(${color}, ${noise * 0.6 * radialFade})`;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
+            ctx.lineWidth = 1.5; ctx.stroke();
             if (noise > 0.7) {
               drawHex(x, y, r * 0.85);
-              ctx.fillStyle = `rgba(${color}, ${noise * 0.08 * radialFade})`;
-              ctx.fill();
+              ctx.fillStyle = `rgba(${color}, ${noise * 0.08 * radialFade})`; ctx.fill();
             }
           }
         }
@@ -59,7 +60,18 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
     };
     draw();
     return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
-  }, [color]);
+  }, [color, isMobile]);
+
+  if (isMobile) {
+    return (
+      <div className="absolute inset-0 z-0 pointer-events-none" style={{
+        background: `radial-gradient(ellipse at 50% 50%, rgba(${color}, 0.15) 0%, transparent 70%)`,
+        animation: 'mobilePulse 4s ease-in-out infinite',
+      }}>
+        <style>{`@keyframes mobilePulse { 0%,100%{opacity:0.6} 50%{opacity:1} }`}</style>
+      </div>
+    );
+  }
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

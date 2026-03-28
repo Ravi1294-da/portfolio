@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 
 interface Particle {
   x: number; y: number; vx: number; vy: number; radius: number;
@@ -8,9 +8,14 @@ interface Particle {
 export const ParticleBackground = ({ color }: { color: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    setIsMobile(window.innerWidth < 768);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile) return;
     if (!canvasRef.current || !containerRef.current) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
@@ -59,7 +64,18 @@ export const ParticleBackground = ({ color }: { color: string }) => {
     resize();
     draw();
     return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
-  }, [color]);
+  }, [color, isMobile]);
+
+  if (isMobile) {
+    return (
+      <div className="absolute inset-0 z-0 pointer-events-none" style={{
+        background: `radial-gradient(ellipse at 50% 50%, rgba(${color}, 0.15) 0%, transparent 70%)`,
+        animation: 'mobilePulse 4s ease-in-out infinite',
+      }}>
+        <style>{`@keyframes mobilePulse { 0%,100%{opacity:0.6} 50%{opacity:1} }`}</style>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
