@@ -1,99 +1,44 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { useEffect, useRef } = from "react";
+import { useScroll } from "framer-motion";
 
 export const ScrollyCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
-  const [isFirstLoaded, setIsFirstLoaded] = useState(false);
-
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const FRAME_COUNT = 120;
-  const STEP = isMobile ? 3 : 1;
-  const FRAMES_TO_LOAD = isMobile ? 40 : 120;
-
-  const getFramePath = (i: number) => {
-    const idx = (i * STEP).toString().padStart(3, '0');
-    return `/sequence/frame_${idx}_delay-0.066s.webp`;
-  };
-
-  const renderFrame = (index: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const img = imagesRef.current[index];
-    if (!img || !img.complete || img.naturalWidth === 0) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const hRatio = canvas.width / img.width;
-    const vRatio = canvas.height / img.height;
-    const ratio = Math.max(hRatio, vRatio);
-    const cx = (canvas.width - img.width * ratio) / 2;
-    const cy = (canvas.height - img.height * ratio) / 2;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, img.width, img.height, cx, cy, img.width * ratio, img.height * ratio);
-  };
-
-  useEffect(() => {
-    const imgs: HTMLImageElement[] = new Array(FRAMES_TO_LOAD);
-    imagesRef.current = imgs;
-    let cancelled = false;
-
-    const first = new Image();
-    first.src = getFramePath(0);
-    first.onload = () => {
-      if (cancelled) return;
-      imgs[0] = first;
-      setIsFirstLoaded(true);
-      setTimeout(() => renderFrame(0), 30);
-    };
-    imgs[0] = first;
-
-    for (let i = 1; i < FRAMES_TO_LOAD; i++) {
-      const img = new Image();
-      img.src = getFramePath(i);
-      imgs[i] = img;
-    }
-
-    return () => { cancelled = true; };
-  }, []);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAMES_TO_LOAD - 1]);
-
-  useMotionValueEvent(frameIndex, "change", (latest) => {
-    const index = Math.min(Math.floor(latest), FRAMES_TO_LOAD - 1);
-    const img = imagesRef.current[index];
-    if (img?.complete && img.naturalWidth > 0) {
-      renderFrame(index);
-    }
-  });
-
   useEffect(() => {
-    const handleResize = () => {
-      const index = Math.min(Math.floor(frameIndex.get()), FRAMES_TO_LOAD - 1);
-      renderFrame(index);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [frameIndex]);
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.play().then(() => {
+      video.pause();
+    }).catch(() => {});
+
+    const unsubscribe = scrollYProgress.on("change", (v) => {
+      if (!video || !video.duration) return;
+      video.currentTime = v * video.duration;
+    });
+
+    return () => unsubscribe();
+  }, [scrollYProgress]);
 
   return (
     <div ref={containerRef} className="h-[500vh] bg-[#121212] relative">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <canvas ref={canvasRef} className="w-full h-full block" />
-        {!isFirstLoaded && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#121212]">
-            <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
-          </div>
-        )}
+        <video
+          ref={videoRef}
+          src="/animation.mp4"
+          className="w-full h-full object-cover"
+          playsInline
+          muted
+          preload="auto"
+        />
       </div>
     </div>
   );
