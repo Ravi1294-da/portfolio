@@ -7,101 +7,87 @@ export const ScrollyCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
-  const [isFirstFrameLoaded, setIsFirstFrameLoaded] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
+  const [isFirstLoaded, setIsFirstLoaded] = useState(false);
   const FRAME_COUNT = 120;
 
   const getFramePath = (i: number) => {
-    const frameIndex = i.toString().padStart(3, '0');
-    return `/sequence/frame_${frameIndex}_delay-0.066s.png`;
+    const idx = i.toString().padStart(3, '0');
+    return `/sequence/frame_${idx}_delay-0.066s.webp`;
   };
 
   const renderFrame = (index: number) => {
-    if (!canvasRef.current) return;
-    const ctx = canvasRef.current.getContext('2d');
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const img = imagesRef.current[index];
-    if (!img || !img.complete) return;
-    const canvas = canvasRef.current;
+    if (!img || !img.complete || img.naturalWidth === 0) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     const hRatio = canvas.width / img.width;
     const vRatio = canvas.height / img.height;
     const ratio = Math.max(hRatio, vRatio);
-    const centerShift_x = (canvas.width - img.width * ratio) / 2;
-    const centerShift_y = (canvas.height - img.height * ratio) / 2;
+    const cx = (canvas.width - img.width * ratio) / 2;
+    const cy = (canvas.height - img.height * ratio) / 2;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, img.width, img.height,
-      centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);
+    ctx.drawImage(img, 0, 0, img.width, img.height, cx, cy, img.width * ratio, img.height * ratio);
   };
 
   useEffect(() => {
-    const loadedImages: HTMLImageElement[] = new Array(FRAME_COUNT);
-    imagesRef.current = loadedImages;
-    let loadedCount = 0;
-    let isCancelled = false;
+    const imgs: HTMLImageElement[] = new Array(FRAME_COUNT);
+    imagesRef.current = imgs;
+    let cancelled = false;
 
-    // Load first frame immediately
-    const firstImg = new Image();
-    firstImg.src = getFramePath(0);
-    firstImg.onload = () => {
-      if (isCancelled) return;
-      loadedImages[0] = firstImg;
-      setIsFirstFrameLoaded(true);
-      renderFrame(0);
+    const first = new Image();
+    first.src = getFramePath(0);
+    first.onload = () => {
+      if (cancelled) return;
+      imgs[0] = first;
+      setIsFirstLoaded(true);
+      setTimeout(() => renderFrame(0), 30);
     };
-    loadedImages[0] = firstImg;
+    imgs[0] = first;
 
-    // Load rest in background
     for (let i = 1; i < FRAME_COUNT; i++) {
       const img = new Image();
       img.src = getFramePath(i);
-      img.onload = () => {
-        if (isCancelled) return;
-        loadedCount++;
-        setLoadProgress(Math.floor((loadedCount / FRAME_COUNT) * 100));
-      };
-      loadedImages[i] = img;
+      imgs[i] = img;
     }
 
-    return () => { isCancelled = true; };
+    return () => { cancelled = true; };
   }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start start", "end end"],
   });
 
   const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAME_COUNT - 1]);
 
   useMotionValueEvent(frameIndex, "change", (latest) => {
-    const index = Math.floor(latest);
-    if (imagesRef.current[index]?.complete) {
+    const index = Math.min(Math.floor(latest), FRAME_COUNT - 1);
+    const img = imagesRef.current[index];
+    if (img?.complete && img.naturalWidth > 0) {
       renderFrame(index);
     }
   });
 
   useEffect(() => {
-    const handleResize = () => renderFrame(Math.floor(frameIndex.get()));
+    const handleResize = () => {
+      const index = Math.min(Math.floor(frameIndex.get()), FRAME_COUNT - 1);
+      renderFrame(index);
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [frameIndex]);
 
   return (
     <div ref={containerRef} className="h-[500vh] bg-[#121212] relative">
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas ref={canvasRef} className="w-full h-full block" />
-
-        {/* Loading bar - shows until all frames loaded */}
-        {loadProgress < 99 && (
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50">
-            <div className="w-48 h-1 bg-zinc-800 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-white rounded-full transition-all duration-300"
-                style={{ width: `${loadProgress}%` }}
-              />
-            </div>
-            <p className="text-zinc-500 text-xs font-mono">{loadProgress}%</p>
+        {!isFirstLoaded && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[#121212]">
+            <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
           </div>
         )}
       </div>
