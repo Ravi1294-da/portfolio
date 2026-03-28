@@ -5,47 +5,36 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-
     let animationFrameId: number;
     let time = 0;
-
     const resize = () => {
       if (!canvas.parentElement) return;
       canvas.width = canvas.parentElement.offsetWidth;
       canvas.height = canvas.parentElement.offsetHeight;
     };
-
     window.addEventListener('resize', resize);
     resize();
-
-    const drawHexagon = (x: number, y: number, r: number) => {
+    const drawHex = (x: number, y: number, r: number) => {
       ctx.beginPath();
       for (let i = 0; i < 6; i++) {
         const angle = (Math.PI / 3) * i;
-        const px = x + r * Math.cos(angle);
-        const py = y + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        const px = x + r * Math.cos(angle), py = y + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.closePath();
     };
-
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       time += 0.005;
-
-      const r = 45;
-      const w = Math.sqrt(3) * r;
-      const h = 1.5 * r;
+      const r = 45, w = Math.sqrt(3) * r, h = 1.5 * r;
       const cols = Math.ceil(canvas.width / w) + 3;
       const rows = Math.ceil(canvas.height / h) + 3;
-      const offsetX = (time * 15) % w;
-      const offsetY = (time * 15) % (h * 2);
-
+      const offsetX = (time * 15) % w, offsetY = (time * 15) % (h * 2);
       for (let row = -2; row < rows; row++) {
         for (let col = -2; col < cols; col++) {
           const x = col * w + (row % 2 === 0 ? 0 : w / 2) - offsetX;
@@ -53,31 +42,23 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
           const noise = Math.sin(row * 10 + col * 10 + time * 1.5) * 0.5 + 0.5;
           const distToCenter = Math.hypot(x - canvas.width / 2, y - canvas.height / 2);
           const radialFade = Math.max(0, 1 - distToCenter / (canvas.width * 0.7));
-
           if (noise > 0.2) {
-            drawHexagon(x, y, r * 0.85);
+            drawHex(x, y, r * 0.85);
             ctx.strokeStyle = `rgba(${color}, ${noise * 0.6 * radialFade})`;
             ctx.lineWidth = 1.5;
             ctx.stroke();
-
             if (noise > 0.7) {
-              drawHexagon(x, y, r * 0.85);
+              drawHex(x, y, r * 0.85);
               ctx.fillStyle = `rgba(${color}, ${noise * 0.08 * radialFade})`;
               ctx.fill();
             }
           }
         }
       }
-
       animationFrameId = requestAnimationFrame(draw);
     };
-
     draw();
-
-    return () => {
-      window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animationFrameId);
-    };
+    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
   }, [color]);
 
   return (

@@ -8,10 +8,14 @@ export const ScrollyCanvas = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const [isFirstLoaded, setIsFirstLoaded] = useState(false);
+
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const FRAME_COUNT = 120;
+  const STEP = isMobile ? 3 : 1;
+  const FRAMES_TO_LOAD = isMobile ? 40 : 120;
 
   const getFramePath = (i: number) => {
-    const idx = i.toString().padStart(3, '0');
+    const idx = (i * STEP).toString().padStart(3, '0');
     return `/sequence/frame_${idx}_delay-0.066s.webp`;
   };
 
@@ -34,7 +38,7 @@ export const ScrollyCanvas = () => {
   };
 
   useEffect(() => {
-    const imgs: HTMLImageElement[] = new Array(FRAME_COUNT);
+    const imgs: HTMLImageElement[] = new Array(FRAMES_TO_LOAD);
     imagesRef.current = imgs;
     let cancelled = false;
 
@@ -48,7 +52,7 @@ export const ScrollyCanvas = () => {
     };
     imgs[0] = first;
 
-    for (let i = 1; i < FRAME_COUNT; i++) {
+    for (let i = 1; i < FRAMES_TO_LOAD; i++) {
       const img = new Image();
       img.src = getFramePath(i);
       imgs[i] = img;
@@ -62,10 +66,10 @@ export const ScrollyCanvas = () => {
     offset: ["start start", "end end"],
   });
 
-  const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAME_COUNT - 1]);
+  const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAMES_TO_LOAD - 1]);
 
   useMotionValueEvent(frameIndex, "change", (latest) => {
-    const index = Math.min(Math.floor(latest), FRAME_COUNT - 1);
+    const index = Math.min(Math.floor(latest), FRAMES_TO_LOAD - 1);
     const img = imagesRef.current[index];
     if (img?.complete && img.naturalWidth > 0) {
       renderFrame(index);
@@ -74,7 +78,7 @@ export const ScrollyCanvas = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      const index = Math.min(Math.floor(frameIndex.get()), FRAME_COUNT - 1);
+      const index = Math.min(Math.floor(frameIndex.get()), FRAMES_TO_LOAD - 1);
       renderFrame(index);
     };
     window.addEventListener('resize', handleResize);
