@@ -26,7 +26,7 @@ export const Overlay = () => {
             </h1>
             <p className="text-xl md:text-3xl font-bold"
                style={{ color: '#FFC627' }}>
-              Business Intelligence & Data Analyst
+              Business Intelligence Engineer | Data Analyst
             </p>
         </motion.div>
 

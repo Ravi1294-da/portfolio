@@ -14,6 +14,8 @@ const categories = [
       { name: "Power Query", level: 85 },
       { name: "Looker", level: 72 },
       { name: "Amazon QuickSight", level: 70 },
+      { name: "Executive Dashboarding", level: 92 },
+      { name: "Data Storytelling", level: 90 },
     ],
   },
   {
@@ -26,18 +28,22 @@ const categories = [
       { name: "Azure Synapse Analytics", level: 75 },
       { name: "MySQL", level: 80 },
       { name: "Amazon Athena", level: 74 },
+      { name: "Google BigQuery", level: 84 },
+      { name: "Google Cloud Storage", level: 80 },
     ],
   },
   {
     label: "Programming and ETL",
     color: "#34d399",
     skills: [
-      { name: "Python", level: 88 },
+      { name: "Python", level: 60 },
       { name: "SQL (CTEs, Window Functions)", level: 95 },
       { name: "VBA Macros", level: 85 },
       { name: "SSIS", level: 75 },
       { name: "DBT Core", level: 72 },
       { name: "Azure Data Factory", level: 70 },
+      { name: "ETL Pipelines", level: 88 },
+      { name: "Data Warehousing", level: 90 },
     ],
   },
   {
@@ -50,6 +56,8 @@ const categories = [
       { name: "Gmail OAuth 2.0", level: 78 },
       { name: "Google Apps Script", level: 72 },
       { name: "Salesforce CRM", level: 70 },
+      { name: "Data Quality Validation", level: 88 },
+      { name: "Healthcare Analytics", level: 86 },
     ],
   },
   {
@@ -62,6 +70,8 @@ const categories = [
       { name: "SharePoint", level: 75 },
       { name: "ServiceNow", level: 68 },
       { name: "JIRA", level: 74 },
+      { name: "Google Cloud Platform", level: 80 },
+      { name: "dbt", level: 78 },
     ],
   },
   {
@@ -74,6 +84,8 @@ const categories = [
       { name: "Microsoft Purview", level: 68 },
       { name: "Data Validation", level: 90 },
       { name: "Agile / Waterfall", level: 82 },
+      { name: "Analytics Engineering", level: 85 },
+      { name: "KPI Development", level: 88 },
     ],
   },
   {
@@ -90,7 +102,17 @@ const categories = [
   },
 ];
 
-function SkillBar({ name, level, color, delay }: { name: string; level: number; color: string; delay: number }) {
+function SkillBar({
+  name,
+  level,
+  color,
+  delay,
+}: {
+  name: string;
+  level: number;
+  color: string;
+  delay: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
 
@@ -118,14 +140,16 @@ export const Skills = () => {
     <section className="bg-[#121212] text-white py-24 px-8 md:px-24 relative z-20">
       <ShardBackground />
       <div className="max-w-7xl mx-auto relative z-10">
-
         <div className="flex items-center gap-4 mb-6">
-          <span className="text-xs font-mono tracking-[4px] text-zinc-500 uppercase">03 / Skills</span>
+          <span className="text-xs font-mono tracking-[4px] text-zinc-500 uppercase">
+            03 / Skills
+          </span>
           <div className="flex-1 h-px bg-zinc-800" />
         </div>
 
         <h3 className="text-4xl md:text-6xl font-black tracking-tighter mb-16 text-right">
-          Technical<br />
+          Technical
+          <br />
           <span style={{ color: "#FFC627" }}>Arsenal</span>
         </h3>
 
@@ -140,11 +164,18 @@ export const Skills = () => {
               className="border border-zinc-800 bg-zinc-900/40 backdrop-blur-md rounded-2xl p-7"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-2.5 h-2.5 rounded-full" style={{ background: cat.color }} />
-                <span className="font-mono text-xs tracking-widest uppercase" style={{ color: cat.color }}>
+                <div
+                  className="w-2.5 h-2.5 rounded-full"
+                  style={{ background: cat.color }}
+                />
+                <span
+                  className="font-mono text-xs tracking-widest uppercase"
+                  style={{ color: cat.color }}
+                >
                   {cat.label}
                 </span>
               </div>
+
               {cat.skills.map((skill, si) => (
                 <SkillBar
                   key={skill.name}
@@ -158,7 +189,6 @@ export const Skills = () => {
           ))}
         </div>
 
-        {/* AWS cert strip — single instance */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -170,8 +200,12 @@ export const Skills = () => {
               ★
             </div>
             <div>
-              <p className="text-white font-bold text-lg">AWS Certified Data Engineer Associate</p>
-              <p className="text-zinc-500 font-mono text-xs">Amazon Web Services · May 2025</p>
+              <p className="text-white font-bold text-lg">
+                AWS Certified Data Engineer Associate
+              </p>
+              <p className="text-zinc-500 font-mono text-xs">
+                Amazon Web Services · May 2025
+              </p>
             </div>
           </div>
           <span className="px-4 py-1.5 border border-yellow-400/40 text-yellow-400 font-mono text-xs rounded-full">

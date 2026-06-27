@@ -26,7 +26,7 @@ export const Overlay = () => {
             Ravi Teja
           </h1>
           <p style={{ color: "#FFC627", fontSize: "clamp(16px, 2.5vw, 28px)", fontWeight: 700, textShadow: shadow, margin: "16px 0 0 0" }}>
-            Business Intelligence &amp; Data Analyst
+            Business Intelligence Engineer | Data Analyst
           </p>
         </motion.div>
 
