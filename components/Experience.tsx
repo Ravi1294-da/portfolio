@@ -112,7 +112,7 @@ export const Experience = () => {
             {experiences.map((exp, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="relative">
                 <div className="absolute -left-10 top-5 w-3 h-3 rounded-full border-2 border-[#121212]" style={{ background: exp.color }} />
-                <div className="border border-zinc-800 bg-zinc-900/50 backdrop-blur-md rounded-2xl p-7 hover:border-zinc-600 transition-colors">
+                <div className="border border-zinc-800 bg-zinc-900/50 rounded-2xl p-7 hover:border-zinc-600 transition-colors">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-5">
                     <div>
                       <h4 className="text-xl font-bold text-white tracking-tight">{exp.role}</h4>

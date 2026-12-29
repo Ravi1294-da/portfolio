@@ -19,3 +19,32 @@ export function useBrowserYearMonth(): string | null {
     () => null
   );
 }
+
+/**
+ * Animation-frame scheduler for decorative canvases: only runs while the element is
+ * on screen and the tab is visible, so off-screen backgrounds cost nothing.
+ */
+export function createScheduler(el: Element) {
+  let visible = false;
+  let stopped = false;
+  let handle = 0;
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  });
+  io.observe(el);
+  return {
+    request(cb: (time: number) => void) {
+      const tick = (time: number) => {
+        if (stopped) return;
+        if (visible && !document.hidden) cb(time);
+        else handle = requestAnimationFrame(tick);
+      };
+      handle = requestAnimationFrame(tick);
+    },
+    stop() {
+      stopped = true;
+      cancelAnimationFrame(handle);
+      io.disconnect();
+    },
+  };
+}

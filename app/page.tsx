@@ -19,9 +19,9 @@ export default function Home() {
       <About />
       <Experience />
       <WorkAtASU />
-      <Certifications />
       <Projects />
       <Skills />
+      <Certifications />
       <Education />
       <Contact />
     </main>

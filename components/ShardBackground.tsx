@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 export const ShardBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,7 +12,7 @@ export const ShardBackground = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     const resize = () => {
       if (!canvas.parentElement) return;
       canvas.width = canvas.parentElement.offsetWidth;
@@ -57,10 +57,10 @@ export const ShardBackground = () => {
         ctx.strokeStyle = `rgba(${shard.color}, ${shard.alpha * 0.9})`; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.restore();
       }
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
     };
     draw();
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [isMobile]);
 
   if (isMobile) {

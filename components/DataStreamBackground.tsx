@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,7 +12,7 @@ export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: stri
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     const fontSize = 18;
     let columns: { x: number; y: number; speed: number }[] = [];
     const initColumns = () => {
@@ -32,7 +32,7 @@ export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: stri
     resize();
     let lastTime = 0;
     const draw = (currentTime: number) => {
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
       if (currentTime - lastTime < 1000 / 30) return;
       lastTime = currentTime;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -53,8 +53,8 @@ export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: stri
         }
       }
     };
-    animationFrameId = requestAnimationFrame(draw);
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    scheduler.request(draw);
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [color, isMobile]);
 
   if (isMobile) {

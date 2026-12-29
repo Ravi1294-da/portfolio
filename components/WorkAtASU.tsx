@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 import { motion } from "framer-motion";
 import { HexagonBackground } from "./HexagonBackground";
 import { FlowDiagram, type FlowStep } from "./FlowDiagram";
+import { SampleScreen, type SampleKind } from "./SampleScreen";
 
 type CaseStudy = {
   title: string;
@@ -11,6 +12,7 @@ type CaseStudy = {
   built: string;
   result: string;
   tools: string[];
+  sample: SampleKind;
 };
 
 const caseStudies: CaseStudy[] = [
@@ -33,6 +35,7 @@ const caseStudies: CaseStudy[] = [
     result:
       "Tracks approximately 150,000 applications since 2018 in a single report; figures are being validated against official census and Registrar data. Status: in development.",
     tools: ["SQL", "AWS Redshift", "Alteryx", "Python", "Plotly", "HTML"],
+    sample: "dashboard",
   },
   {
     title: "Python Automation Tools for Staff",
@@ -52,6 +55,7 @@ const caseStudies: CaseStudy[] = [
       "Python applications with simple graphical interfaces, including input screens that validate entries before processing and an access-code control that requires renewal every 60 days or 15 runs. One tool processes Excel data and generates personalized emails for 450+ recipients. I gather requirements, demo each tool to users, collect feedback, and write user guides and training materials.",
     result: "Recurring staff tasks reduced from hours to minutes; non-technical staff run the tools on their own.",
     tools: ["Python", "GUI development", "Excel automation", "input validation"],
+    sample: "app",
   },
   {
     title: "Automated Tableau Report Distribution",
@@ -68,6 +72,7 @@ const caseStudies: CaseStudy[] = [
       "A Python workflow that exports Tableau Server dashboards as PDFs through the Tableau Server REST API and distributes them through the Gmail API with OAuth 2.0 authentication.",
     result: "Replaced a manual distribution process with consistent, on-schedule delivery to stakeholders.",
     tools: ["Python", "Tableau Server REST API", "Gmail API", "OAuth 2.0"],
+    sample: "email",
   },
 ];
 
@@ -95,7 +100,7 @@ export const WorkAtASU = () => {
           Work at <span style={{ color: "#FFC627" }}>ASU</span>
         </h3>
         <p className="text-sm text-zinc-400 mb-12">
-          Diagrams show how each solution works. No student data is displayed, in line with FERPA.
+          Diagrams show how each solution works. Pictures are mock-ups with made-up numbers. No student data is displayed, in line with FERPA.
         </p>
 
         <div className="space-y-8">
@@ -106,7 +111,7 @@ export const WorkAtASU = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="border border-zinc-800 bg-zinc-900/50 backdrop-blur-xl rounded-2xl p-7 flex flex-col gap-6 hover:border-zinc-600 transition-colors"
+              className="border border-zinc-800 bg-zinc-900/50 rounded-2xl p-7 flex flex-col gap-6 hover:border-zinc-600 transition-colors"
             >
               <div>
                 <h4 className="text-xl md:text-2xl font-bold tracking-tight text-white leading-snug">{cs.title}</h4>
@@ -114,6 +119,8 @@ export const WorkAtASU = () => {
               </div>
 
               <FlowDiagram title={cs.title} steps={cs.steps} />
+
+              <div className="max-w-md w-full mx-auto"><SampleScreen kind={cs.sample} /></div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Block heading="The Problem">{cs.problem}</Block>

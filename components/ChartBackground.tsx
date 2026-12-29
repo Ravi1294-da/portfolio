@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 export const ChartBackground = ({ color = "168, 85, 247" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,7 +12,7 @@ export const ChartBackground = ({ color = "168, 85, 247" }: { color?: string }) 
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     let time = 0;
     const resize = () => {
       if (!canvas.parentElement) return;
@@ -53,10 +53,10 @@ export const ChartBackground = ({ color = "168, 85, 247" }: { color?: string }) 
         ctx.beginPath(); ctx.arc(sx, y, 14, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${color}, 0.25)`; ctx.fill();
       }
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
     };
     draw();
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [color, isMobile]);
 
   if (isMobile) {

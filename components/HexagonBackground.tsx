@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,7 +12,7 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     let time = 0;
     const resize = () => {
       if (!canvas.parentElement) return;
@@ -55,10 +55,10 @@ export const HexagonBackground = ({ color = "251, 191, 36" }: { color?: string }
           }
         }
       }
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
     };
     draw();
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [color, isMobile]);
 
   if (isMobile) {

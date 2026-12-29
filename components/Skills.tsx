@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { motion } from "framer-motion";
 import { ShardBackground } from "./ShardBackground";
 
@@ -84,7 +84,7 @@ export const Skills = () => {
       <div className="max-w-7xl mx-auto relative z-10">
 
         <div className="flex items-center gap-4 mb-6">
-          <span className="text-xs font-mono tracking-[4px] text-zinc-400 uppercase">06 / Skills</span>
+          <span className="text-xs font-mono tracking-[4px] text-zinc-400 uppercase">05 / Skills</span>
           <div className="flex-1 h-px bg-zinc-800" />
         </div>
 
@@ -101,7 +101,7 @@ export const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: ci * 0.1 }}
-              className="border border-zinc-800 bg-zinc-900/40 backdrop-blur-md rounded-2xl p-7"
+              className="border border-zinc-800 bg-zinc-900/40 rounded-2xl p-7"
             >
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ background: cat.color }} />

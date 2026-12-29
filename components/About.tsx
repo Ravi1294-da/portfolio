@@ -91,7 +91,7 @@ export const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="relative border border-zinc-800 bg-zinc-900/60 backdrop-blur-md rounded-2xl p-6 overflow-hidden group hover:border-zinc-600 transition-colors"
+                className="relative border border-zinc-800 bg-zinc-900/60 rounded-2xl p-6 overflow-hidden group hover:border-zinc-600 transition-colors"
               >
                 {/* Subtle corner accent */}
                 <div

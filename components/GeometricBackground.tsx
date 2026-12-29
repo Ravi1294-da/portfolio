@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 export const GeometricBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -12,7 +12,7 @@ export const GeometricBackground = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     const resize = () => {
       if (!canvas.parentElement) return;
       canvas.width = canvas.parentElement.offsetWidth;
@@ -64,10 +64,10 @@ export const GeometricBackground = () => {
         if (shape.y > canvas.height + 100) shape.y = -100;
         drawShape(shape);
       }
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
     };
     draw();
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [isMobile]);
 
   if (isMobile) {

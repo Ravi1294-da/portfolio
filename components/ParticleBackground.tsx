@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import { useIsMobile } from '@/lib/browser';
+import { useIsMobile, createScheduler } from '@/lib/browser';
 
 interface Particle {
   x: number; y: number; vx: number; vy: number; radius: number;
@@ -18,7 +18,7 @@ export const ParticleBackground = ({ color }: { color: string }) => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     let particles: Particle[] = [];
-    let animationFrameId: number;
+    const scheduler = createScheduler(canvas);
     const resize = () => {
       if (!containerRef.current) return;
       canvas.width = containerRef.current.offsetWidth;
@@ -55,12 +55,12 @@ export const ParticleBackground = ({ color }: { color: string }) => {
           }
         }
       }
-      animationFrameId = requestAnimationFrame(draw);
+      scheduler.request(draw);
     };
     window.addEventListener('resize', resize);
     resize();
     draw();
-    return () => { window.removeEventListener('resize', resize); cancelAnimationFrame(animationFrameId); };
+    return () => { window.removeEventListener('resize', resize); scheduler.stop(); };
   }, [color, isMobile]);
 
   if (isMobile) {

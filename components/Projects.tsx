@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChartBackground } from "./ChartBackground";
@@ -91,7 +91,7 @@ export const Projects = () => {
       <div className="max-w-7xl mx-auto relative z-10">
 
         <div className="flex items-center gap-4 mb-6">
-          <span className="text-xs font-mono tracking-[4px] text-zinc-400 uppercase">05 / Projects</span>
+          <span className="text-xs font-mono tracking-[4px] text-zinc-400 uppercase">04 / Selected Work</span>
           <div className="flex-1 h-px bg-zinc-800" />
         </div>
 
@@ -132,7 +132,7 @@ export const Projects = () => {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.25 }}
                 whileHover={{ y: -6 }}
-                className="group relative border border-zinc-800 bg-zinc-900/50 backdrop-blur-xl rounded-2xl p-7 flex flex-col gap-5 hover:border-zinc-600 transition-colors overflow-hidden"
+                className="group relative border border-zinc-800 bg-zinc-900/50 rounded-2xl p-7 flex flex-col gap-5 hover:border-zinc-600 transition-colors overflow-hidden"
               >
                 {/* Top: company badge + tags */}
                 <div className="flex items-start justify-between gap-3">

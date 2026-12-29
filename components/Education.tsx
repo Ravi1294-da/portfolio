@@ -20,7 +20,7 @@ export const Education = () => {
 
         <motion.div
           whileHover={{ y: -5 }}
-          className="border border-zinc-700 bg-zinc-900/50 backdrop-blur-md rounded-3xl p-10 shadow-xl flex flex-col items-start hover:border-zinc-400 transition-colors text-left"
+          className="border border-zinc-700 bg-zinc-900/50 rounded-3xl p-10 shadow-xl flex flex-col items-start hover:border-zinc-400 transition-colors text-left"
         >
           <div className="w-12 h-12 bg-zinc-800 rounded-full flex items-center justify-center mb-6 border border-zinc-600">
             <GraduationCap className="text-white" />
