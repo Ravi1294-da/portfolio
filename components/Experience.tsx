@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ParticleBackground } from "./ParticleBackground";
 import { formatTenure, useMonths } from "@/lib/tenure";
 
-const experiences = [
+export const experiences = [
   {
     role: "Business Intelligence and Data Analyst 2",
     company: "Arizona State University",

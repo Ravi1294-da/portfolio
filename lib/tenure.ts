@@ -21,6 +21,23 @@ export function currentYearMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
 
+/**
+ * Total months actually worked across roles. Gaps between jobs are not counted and
+ * overlapping months (e.g. a job change in the same month) are counted once.
+ * An end of null means "through the current month" (nowYm).
+ */
+export function monthsWorked(periods: { start: string; end: string | null }[], nowYm: string): number {
+  const index = (ym: string) => {
+    const { year, month } = parse(ym);
+    return year * 12 + month;
+  };
+  const counted = new Set<number>();
+  for (const { start, end } of periods) {
+    for (let m = index(start); m <= index(end ?? nowYm); m++) counted.add(m);
+  }
+  return counted.size;
+}
+
 /** Formats a month count as "Xy Ym", dropping a zero part ("1y", "8m", "1y 5m"). */
 export function formatTenure(months: number): string {
   const y = Math.floor(months / 12);

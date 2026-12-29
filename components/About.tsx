@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { GeometricBackground } from "./GeometricBackground";
 import { useBrowserYearMonth } from "@/lib/browser";
-import { monthsBetween } from "@/lib/tenure";
+import { monthsWorked } from "@/lib/tenure";
+import { experiences } from "./Experience";
 
-// Earliest role start; Years Experience is calculated from this in the visitor's browser.
-const CAREER_START = "2016-08";
-const YEARS_FALLBACK = 10; // shown in the page HTML until the browser value is ready
+// Years Experience = time actually worked across the roles listed in Experience
+// (gaps between jobs are not counted), calculated in the visitor's browser.
+const YEARS_FALLBACK = 6; // shown in the page HTML until the browser value is ready
 
 const stats = [
   { value: YEARS_FALLBACK, suffix: "+", label: "Years Experience", sub: "Across BI & Analytics", isYears: true },
@@ -43,7 +44,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
 
 export const About = () => {
   const now = useBrowserYearMonth();
-  const years = now === null ? YEARS_FALLBACK : Math.floor(monthsBetween(CAREER_START, now) / 12);
+  const years = now === null ? YEARS_FALLBACK : Math.floor(monthsWorked(experiences, now) / 12);
 
   return (
     <section className="bg-[#121212] text-white py-24 px-8 md:px-24 relative z-20">
