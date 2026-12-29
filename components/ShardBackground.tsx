@@ -1,11 +1,10 @@
 "use client";
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
+import { useIsMobile } from '@/lib/browser';
 
 export const ShardBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => { setIsMobile(window.innerWidth < 768); }, []);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (isMobile) return;

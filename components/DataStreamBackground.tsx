@@ -1,11 +1,10 @@
 "use client";
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
+import { useIsMobile } from '@/lib/browser';
 
 export const DataStreamBackground = ({ color = "248, 113, 113" }: { color?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => { setIsMobile(window.innerWidth < 768); }, []);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (isMobile) return;

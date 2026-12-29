@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off helper script, not part of the website.
+    "convert.js",
   ]),
 ]);
 
