@@ -33,7 +33,7 @@ const caseStudies: CaseStudy[] = [
     built:
       "An Alteryx workflow that runs four SQL queries against the university data warehouse (AWS Redshift, PeopleSoft-sourced data) and a Python script that generates an interactive HTML report with KPI cards, Plotly charts, enrollment trends, and school-level drill-downs, plus privacy-conscious downloads.",
     result:
-      "Tracks approximately 150,000 applications since 2018 in a single report; figures are being validated against official census and Registrar data. Status: in development.",
+      "Tracks approximately 150,000 applications since 2018 in a single report, with figures validated against official census and Registrar data. Status: completed.",
     tools: ["SQL", "AWS Redshift", "Alteryx", "Python", "Plotly", "HTML"],
     sample: "dashboard",
   },
