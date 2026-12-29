@@ -70,7 +70,7 @@ export const Overlay = () => {
               maxWidth: "700px",
               margin: 0,
             }}>
-              5 years. 4 industries.<br />
+              6+ years. 4 industries.<br />
               Countless dashboards,<br />
               pipelines, and automations.<br />
               <span style={{ color: "#FFC627", textShadow }}>

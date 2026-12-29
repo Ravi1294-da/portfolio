@@ -3,7 +3,56 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChartBackground } from "./ChartBackground";
 
-const projects = [
+const projects: {
+  id: number;
+  title: string;
+  tags: string[];
+  company: string;
+  companyColor: string;
+  impact: string;
+  impactSub: string;
+  description: string;
+  filter: string;
+  links?: { label: string; href: string }[];
+}[] = [
+  {
+    id: 7,
+    title: "Medicare Claims Analytics",
+    tags: ["Python", "BigQuery", "dbt", "Tableau"],
+    company: "Personal",
+    companyColor: "#f472b6",
+    impact: "35.1% higher",
+    impactSub: "outpatient cost with CHF (synthetic data)",
+    description:
+      "End-to-end healthcare analytics on the CMS DE-SynPUF synthetic Medicare claims dataset: Python cleaning, Google BigQuery warehouse, dbt models with data quality tests, and an interactive Tableau Public dashboard. Synthetic data, so it shows analytics skills rather than real clinical findings.",
+    filter: "SQL",
+    links: [
+      { label: "GitHub", href: "https://github.com/Ravi1294-da/medicare-claims-analytics" },
+      {
+        label: "Tableau Public",
+        href: "https://public.tableau.com/views/medicare_claims_analytics_dashboard/MedicareClaimsDashboard",
+      },
+    ],
+  },
+  {
+    id: 8,
+    title: "Retail Sales Data Warehouse & Executive Dashboard",
+    tags: ["Python", "PostgreSQL", "SQL", "Tableau"],
+    company: "Personal",
+    companyColor: "#f472b6",
+    impact: "$2.30M revenue",
+    impactSub: "5,009 orders, 12.47% margin",
+    description:
+      "Raw retail sales data cleaned with Python and Pandas, loaded into a PostgreSQL warehouse, analyzed with SQL for revenue, profit, regional and product KPIs, and presented in an executive Tableau Public dashboard.",
+    filter: "SQL",
+    links: [
+      { label: "GitHub", href: "https://github.com/Ravi1294-da/retail-sales-data-warehouse" },
+      {
+        label: "Tableau Public",
+        href: "https://public.tableau.com/app/profile/ravi.teja.venigalla/viz/Retailssalesdashboard/ExecutiveSalesDashboard",
+      },
+    ],
+  },
   {
     id: 1,
     title: "Executive Reporting Dashboard",
@@ -173,6 +222,22 @@ export const Projects = () => {
                   <span className="text-white font-bold text-sm">{project.impact}</span>
                   <span className="text-zinc-400 text-xs ml-2">{project.impactSub}</span>
                 </div>
+
+                {project.links && (
+                  <div className="flex flex-wrap gap-2">
+                    {project.links.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1 border border-yellow-400/40 text-yellow-400 font-mono text-xs rounded-full hover:bg-yellow-400/10 transition-colors"
+                      >
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </AnimatePresence>
